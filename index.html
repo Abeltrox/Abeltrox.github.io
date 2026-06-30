@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+  ============================================================
+  PORTAFOLIO PERSONAL - Abel Bonilla García
+  Proyecto: Primera entrega - Desarrollo Web
+  ============================================================
+  ESTRUCTURA SEMÁNTICA:
+    <header>   → Navegación principal fija
+    <main>     → Contenido central de la página
+      <section#hero>      → Presentación / Hero
+      <section#sobre-mi>  → Información personal
+      <section#habilidades> → Stack tecnológico
+      <section#proyectos> → Proyectos destacados
+      <section#contacto>  → Formulario de contacto
+    <footer>   → Pie de página con redes sociales
+  ============================================================
+-->
+<head>
+  <!-- ─── META BÁSICOS ─────────────────────────────────────
+       charset: codificación UTF-8 para caracteres especiales
+       viewport: hace que el sitio sea responsive en móviles
+       description: para SEO y previsualizaciones en redes
+  ───────────────────────────────────────────────────────── -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio profesional de Oscar Abel Bonilla García, desarrollador web y automatizador de procesos." />
+  <meta name="author" content="Oscar Abel Bonilla García" />
+
+  <!-- ─── OPEN GRAPH (vista previa en redes sociales) ─────
+       Estas etiquetas controlan cómo se ve el link cuando
+       se comparte en WhatsApp, Twitter, LinkedIn, etc.
+  ───────────────────────────────────────────────────────── -->
+  <meta property="og:title" content="Oscar Bonilla – Desarrollador Web" />
+  <meta property="og:description" content="Portafolio de proyectos web, automatización y bases de datos." />
+  <meta property="og:type" content="website" />
+
+  <title>Oscar Bonilla – Desarrollador Web</title>
+
+  <!-- ─── GOOGLE FONTS ─────────────────────────────────────
+       Poppins: tipografía de display para títulos (peso 600/700)
+       Inter: tipografía de cuerpo (peso 400/500)
+       preconnect: optimiza la carga pre-conectando al servidor
+  ───────────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ─── HOJA DE ESTILOS PRINCIPAL ───────────────────────
+       El CSS está separado en módulos dentro de /css/
+       Se carga styles.css como punto de entrada principal
+  ───────────────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       HEADER / NAVEGACIÓN
+       - Posición fija en la parte superior (sticky nav)
+       - Logo a la izquierda, links a la derecha
+       - El nav colapsa en un menú hamburguesa en móvil
+  ════════════════════════════════════════════════════════ -->
+  <header class="header" id="header" role="banner">
+    <nav class="nav container" aria-label="Navegación principal">
+
+      <!-- Logo / Nombre de la marca -->
+      <a href="#hero" class="nav__logo" aria-label="Inicio">
+        Abel<span class="nav__logo-accent">.</span>dev
+      </a>
+
+      <!-- Links de navegación (desktop) -->
+      <ul class="nav__links" role="list">
+        <li><a href="#sobre-mi" class="nav__link">Sobre mí</a></li>
+        <li><a href="#habilidades" class="nav__link">Habilidades</a></li>
+        <li><a href="#proyectos" class="nav__link">Proyectos</a></li>
+        <li><a href="#contacto" class="nav__link nav__link--cta">Contacto</a></li>
+      </ul>
+
+      <!-- Botón hamburguesa (visible solo en móvil) -->
+      <button
+        class="nav__hamburger"
+        id="hamburgerBtn"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <!-- Las tres líneas del ícono hamburguesa -->
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+
+    <!-- Menú móvil desplegable (oculto por defecto) -->
+    <div class="nav__mobile" id="mobileMenu" role="dialog" aria-label="Menú móvil" hidden>
+      <ul class="nav__mobile-links" role="list">
+        <li><a href="#sobre-mi" class="nav__mobile-link">Sobre mí</a></li>
+        <li><a href="#habilidades" class="nav__mobile-link">Habilidades</a></li>
+        <li><a href="#proyectos" class="nav__mobile-link">Proyectos</a></li>
+        <li><a href="#contacto" class="nav__mobile-link">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════
+       CONTENIDO PRINCIPAL
+       <main> envuelve todo el contenido central de la página
+       Cada sección tiene id para que el nav pueda navegar a ella
+  ════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ──────────────────────────────────────────────────────
+         SECCIÓN HERO
+         Primera sección visible al cargar. Presenta al autor
+         con una frase impactante y llamadas a la acción (CTA).
+         El fondo usa un patrón SVG decorativo en CSS.
+    ────────────────────────────────────────────────────── -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__bg-pattern" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+
+        <!-- Columna izquierda: texto y CTAs -->
+        <div class="hero__text">
+
+          <!-- Badge introductorio -->
+          <span class="hero__badge">👋 Hola, soy</span>
+
+          <!-- Título principal - H1 único por página (SEO) -->
+          <h1 class="hero__title" id="hero-title">
+            Óscar Abel<br />
+            <span class="hero__title-accent">Bonilla García</span>
+          </h1>
+
+          <!-- Subtítulo con texto dinámico cambiado por JS -->
+          <p class="hero__subtitle">
+            Desarrollador <span class="hero__role" id="heroRole">Web</span> &
+            apasionado por la tecnología
+          </p>
+
+          <p class="hero__description">
+            Construyo experiencias digitales limpias, rápidas y funcionales.
+            De la base de datos al navegador, hago que las ideas cobren vida.
+          </p>
+
+          <!-- Botones de acción principal y secundaria -->
+          <div class="hero__actions">
+            <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
+            <a href="#contacto" class="btn btn--outline">Contactarme</a>
+          </div>
+
+          <!-- Indicadores de estadísticas rápidas -->
+          <div class="hero__stats" aria-label="Estadísticas">
+            <div class="hero__stat">
+              <strong class="hero__stat-number">10+</strong>
+              <span class="hero__stat-label">Proyectos</span>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <strong class="hero__stat-number">5+</strong>
+              <span class="hero__stat-label">Tecnologías</span>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <strong class="hero__stat-number">100%</strong>
+              <span class="hero__stat-label">Dedicación</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: foto de perfil -->
+        <!-- La imagen tiene alt descriptivo para lectores de pantalla -->
+        <div class="hero__photo">
+          <!-- Anillo decorativo verde que rodea la foto -->
+          <div class="hero__photo-ring">
+            <img
+              src="assets/Oscar_Bonilla.jpg"
+              alt="Foto de perfil de Óscar Abel Bonilla García, desarrollador de software"
+              class="hero__photo-img"
+              width="340"
+              height="420"
+              loading="eager"
+            />
+          </div>
+          <!-- Blob de color verde pastel detrás de la foto -->
+          <div class="hero__photo-blob" aria-hidden="true"></div>
+        </div>
+
+      </div>
+
+      <!-- Flecha de scroll hacia abajo (decorativa) -->
+      <a href="#sobre-mi" class="hero__scroll-cta" aria-label="Ir a la siguiente sección">
+        <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- ──────────────────────────────────────────────────────
+         SECCIÓN SOBRE MÍ
+         Texto de presentación personal + tarjeta de datos
+         Layout: dos columnas en desktop, una en móvil
+    ────────────────────────────────────────────────────── -->
+    <section class="section sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container">
+
+        <!-- Encabezado de sección reutilizable -->
+        <div class="section__header">
+          <span class="section__eyebrow">Conóceme</span>
+          <h2 class="section__title" id="sobre-mi-title">Sobre mí</h2>
+        </div>
+
+        <!-- Grid de dos columnas: texto + tarjeta -->
+        <div class="sobre-mi__grid">
+
+          <!-- Columna de texto -->
+          <div class="sobre-mi__text">
+            <p class="sobre-mi__paragraph">
+              Soy estudiante de desarrollo de software con enfoque en
+              <strong>bases de datos</strong>, <strong>desarrollo web</strong>
+              y <strong>automatización de procesos</strong>. Me apasiona
+              construir soluciones tecnológicas que resuelvan problemas reales.
+            </p>
+            <p class="sobre-mi__paragraph">
+              Actualmente cursando mi programa técnico en Bucaramanga,
+              Colombia, donde combino teoría con proyectos prácticos que
+              van desde bots de Telegram hasta aplicaciones bancarias simuladas.
+            </p>
+            <p class="sobre-mi__paragraph">
+              Cuando no estoy programando, exploro nuevas herramientas,
+              leo sobre emprendimiento tech y busco maneras de hacer que
+              la automatización mejore la vida de las personas.
+            </p>
+
+            <!-- Lista de características/valores -->
+            <ul class="sobre-mi__values" role="list">
+              <li class="sobre-mi__value">
+                <span class="sobre-mi__value-icon" aria-hidden="true">🌱</span>
+                Aprendizaje continuo
+              </li>
+              <li class="sobre-mi__value">
+                <span class="sobre-mi__value-icon" aria-hidden="true">⚡</span>
+                Código limpio y eficiente
+              </li>
+              <li class="sobre-mi__value">
+                <span class="sobre-mi__value-icon" aria-hidden="true">🤝</span>
+                Trabajo en equipo
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tarjeta de datos personales / info rápida -->
+          <aside class="sobre-mi__card" aria-label="Datos de contacto">
+            <div class="info-card">
+              <h3 class="info-card__title">Info rápida</h3>
+              <dl class="info-card__list">
+                <div class="info-card__item">
+                  <dt class="info-card__label">📍 Ubicación</dt>
+                  <dd class="info-card__value">Bucaramanga, Colombia</dd>
+                </div>
+                <div class="info-card__item">
+                  <dt class="info-card__label">🎓 Formación</dt>
+                  <dd class="info-card__value">Desarrollo de Software</dd>
+                </div>
+                <div class="info-card__item">
+                  <dt class="info-card__label">💼 Estado</dt>
+                  <dd class="info-card__value">Disponible para prácticas</dd>
+                </div>
+                <div class="info-card__item">
+                  <dt class="info-card__label">🌐 GitHub</dt>
+                  <dd class="info-card__value">
+                    <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="info-card__link">
+                      @Abeltrox
+                    </a>
+                  </dd>
+                </div>
+                  <div class="info-card__item">
+                  <dt class="info-card__label">🌐 Linkedin</dt>
+                  <dd class="info-card__value">
+                    <a href="https://www.linkedin.com/in/oscar-abel-bonilla-garcía-6672a831a" target="_blank" rel="noopener noreferrer" class="info-card__link">
+                      Oscar Abel Bonilla García
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              <!-- Botón para descargar CV (funcionalidad futura) -->
+               <a
+                href="assets/Hojadevida_OscarAbelBonillaGarcia .pdf"
+                download="Hojadevida_OscarAbelBonillaGarcia.pdf"
+                class="btn btn--primary btn--full"
+                aria-label="Descargar hoja de vida de Abel Bonilla García en PDF"
+              >
+                📄 Descargar CV
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────────────────
+         SECCIÓN HABILIDADES
+         Muestra las tecnologías en cards con íconos y nivel
+         Las barras de progreso son animadas por JS al hacer scroll
+    ────────────────────────────────────────────────────── -->
+    <section class="section habilidades" id="habilidades" aria-labelledby="habilidades-title">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Mi stack</span>
+          <h2 class="section__title" id="habilidades-title">Habilidades</h2>
+        </div>
+
+        <!-- Grid de categorías de habilidades -->
+        <div class="habilidades__grid">
+
+          <!-- Categoría: Frontend -->
+          <article class="skill-category" aria-label="Habilidades Frontend">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">🖥️</span>
+              <h3 class="skill-category__title">Frontend</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <!-- Cada item tiene nombre + barra de nivel visual -->
+              <li class="skill-item">
+                <span class="skill-item__name">HTML5</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5: 90%">
+                  <div class="skill-item__fill" data-level="90"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__name">CSS3</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="CSS3: 85%">
+                  <div class="skill-item__fill" data-level="85"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__name">JavaScript</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript: 75%">
+                  <div class="skill-item__fill" data-level="75"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Categoría: Backend / BD -->
+          <article class="skill-category" aria-label="Habilidades Backend y Bases de Datos">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">🗄️</span>
+              <h3 class="skill-category__title">Backend & BD</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <span class="skill-item__name">MySQL</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="MySQL: 80%">
+                  <div class="skill-item__fill" data-level="80"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__name">Python</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Python: 65%">
+                  <div class="skill-item__fill" data-level="65"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__name">Java</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Java: 60%">
+                  <div class="skill-item__fill" data-level="60"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Categoría: Herramientas -->
+          <article class="skill-category" aria-label="Herramientas de desarrollo">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">🔧</span>
+              <h3 class="skill-category__title">Herramientas</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <span class="skill-item__name">Git & GitHub</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Git y GitHub: 85%">
+                  <div class="skill-item__fill" data-level="85"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__name">n8n (Automatización)</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="n8n: 78%">
+                  <div class="skill-item__fill" data-level="78"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <span class="skill-item__name">Docker</span>
+                <div class="skill-item__bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Docker: 55%">
+                  <div class="skill-item__fill" data-level="55"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────────────────
+         SECCIÓN PROYECTOS
+         Cards de proyectos con imagen (emoji placeholder),
+         descripción, tecnologías usadas y links a GitHub/demo.
+         Los cards tienen borde izquierdo verde como firma visual.
+    ────────────────────────────────────────────────────── -->
+    <section class="section proyectos" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Mi trabajo</span>
+          <h2 class="section__title" id="proyectos-title">Proyectos</h2>
+        </div>
+
+        <!-- Filtros de categoría (JS los activa) -->
+        <div class="proyectos__filters" role="group" aria-label="Filtrar proyectos por categoría">
+          <button class="filter-btn filter-btn--active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter-btn" data-filter="automatizacion" aria-pressed="false">Automatización</button>
+          <button class="filter-btn" data-filter="bd" aria-pressed="false">Base de datos</button>
+        </div>
+
+        <!-- Grid de proyectos -->
+        <div class="proyectos__grid" id="proyectosGrid">
+
+          <!-- Proyecto 1: DeliveryBot -->
+          <article class="project-card" data-category="automatizacion" aria-label="Proyecto DeliveryBot">
+            <div class="project-card__visual" aria-hidden="true">🤖</div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Automatización</span>
+              </div>
+              <h3 class="project-card__title">DeliveryBot</h3>
+              <p class="project-card__desc">
+                Bot de pedidos en Telegram integrado con Google Sheets usando n8n.
+                Manejo de sesiones, menú dinámico y notificaciones automáticas.
+              </p>
+              <ul class="project-card__tech" aria-label="Tecnologías usadas" role="list">
+                <li class="tag">n8n</li>
+                <li class="tag">Telegram API</li>
+                <li class="tag">Google Sheets</li>
+                <li class="tag">Docker</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/Abeltrox/Examen-n8n" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">
+                  Ver código
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 2: Banco Acme -->
+          <article class="project-card" data-category="web" aria-label="Proyecto Banco Acme">
+            <div class="project-card__visual" aria-hidden="true">🏦</div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Web App</span>
+              </div>
+              <h3 class="project-card__title">Banco Acme</h3>
+              <p class="project-card__desc">
+                Aplicación bancaria simulada con módulos de transferencias,
+                recarga de celular y reporte mensual de gastos. Vanilla JS con ES Modules.
+              </p>
+              <ul class="project-card__tech" aria-label="Tecnologías usadas" role="list">
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS3</li>
+                <li class="tag">JavaScript ES6+</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">
+                  Ver código
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 3: Monitor de Tráfico TomTom -->
+          <article class="project-card" data-category="web" aria-label="Proyecto Monitor de Tráfico">
+            <div class="project-card__visual" aria-hidden="true">🗺️</div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">API Integration</span>
+              </div>
+              <h3 class="project-card__title">Monitor de Tráfico</h3>
+              <p class="project-card__desc">
+                App Java que consulta la API de TomTom Traffic Incidents
+                para monitorear condiciones viales en Bucaramanga y Floridablanca.
+              </p>
+              <ul class="project-card__tech" aria-label="Tecnologías usadas" role="list">
+                <li class="tag">Java</li>
+                <li class="tag">TomTom API</li>
+                <li class="tag">REST</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">
+                  Ver código
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 4: Sistema MySQL -->
+          <article class="project-card" data-category="bd" aria-label="Proyecto Base de datos MySQL">
+            <div class="project-card__visual" aria-hidden="true">🗃️</div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Base de datos</span>
+              </div>
+              <h3 class="project-card__title">Taller MySQL</h3>
+              <p class="project-card__desc">
+                Diseño e implementación de base de datos relacional con DDL/DML,
+                consultas avanzadas, tablas derivadas y modelado ER completo.
+              </p>
+              <ul class="project-card__tech" aria-label="Tecnologías usadas" role="list">
+                <li class="tag">MySQL</li>
+                <li class="tag">SQL</li>
+                <li class="tag">dbdiagram.io</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">
+                  Ver código
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 5: NutriVida -->
+          <article class="project-card" data-category="web" aria-label="Proyecto NutriVida">
+            <div class="project-card__visual" aria-hidden="true">🥗</div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Landing Page</span>
+              </div>
+              <h3 class="project-card__title">NutriVida</h3>
+              <p class="project-card__desc">
+                Landing page de nutrición generada con técnicas de prompt engineering.
+                Diseño responsive, semántico y optimizado para SEO básico.
+              </p>
+              <ul class="project-card__tech" aria-label="Tecnologías usadas" role="list">
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS3</li>
+                <li class="tag">Prompt Engineering</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">
+                  Ver código
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 6: Bot de Clima n8n -->
+          <article class="project-card" data-category="automatizacion" aria-label="Proyecto Bot Clima">
+            <div class="project-card__visual" aria-hidden="true">🌦️</div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__category">Automatización</span>
+              </div>
+              <h3 class="project-card__title">Bot Clima & Divisas</h3>
+              <p class="project-card__desc">
+                Workflows n8n para monitoreo del clima y conversión de divisas
+                con notificaciones automáticas a Discord y Telegram.
+              </p>
+              <ul class="project-card__tech" aria-label="Tecnologías usadas" role="list">
+                <li class="tag">n8n</li>
+                <li class="tag">Discord API</li>
+                <li class="tag">Weather API</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">
+                  Ver código
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /proyectos__grid -->
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────────────────
+         SECCIÓN CONTACTO
+         Formulario de contacto con validación JS del lado cliente.
+         No envía datos reales (solo frontend - se puede conectar
+         a un servicio como Formspree, EmailJS, etc.)
+    ────────────────────────────────────────────────────── -->
+    <section class="section contacto" id="contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Hablemos</span>
+          <h2 class="section__title" id="contacto-title">Contacto</h2>
+        </div>
+
+        <div class="contacto__grid">
+
+          <!-- Información de contacto -->
+          <div class="contacto__info">
+            <p class="contacto__intro">
+              ¿Tienes un proyecto interesante o quieres colaborar?
+              No dudes en escribirme, respondo rápido 🚀
+            </p>
+
+            <!-- Cards de métodos de contacto -->
+            <div class="contacto__methods">
+              <a href="mailto:abelbonillagarcia@gmail.com" class="contact-method" aria-label="Enviar email">
+                <span class="contact-method__icon" aria-hidden="true">📧</span>
+                <div>
+                  <strong class="contact-method__label">Email</strong>
+                  <span class="contact-method__value">abelbonillagarcia@gmail.com</span>
+                </div>
+              </a>
+              <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="contact-method" aria-label="Ver perfil en GitHub">
+                <span class="contact-method__icon" aria-hidden="true">💻</span>
+                <div>
+                  <strong class="contact-method__label">GitHub</strong>
+                  <span class="contact-method__value">github.com/Abeltrox</span>
+                </div>
+              </a>
+              <a href="https://www.linkedin.com/in/oscar-abel-bonilla-garcía-6672a831a" target="_blank" rel="noopener noreferrer" class="contact-method" aria-label="Ver perfil en LinkedIn">
+                <span class="contact-method__icon" aria-hidden="true">🔗</span>
+                <div>
+                  <strong class="contact-method__label">LinkedIn</strong>
+                  <span class="contact-method__value">Abel Bonilla García</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulario de contacto -->
+          <div class="contacto__form-wrapper">
+            <!--
+              IMPORTANTE: Este form no usa la etiqueta <form> para envío tradicional.
+              La validación y el "envío" son manejados completamente por JavaScript.
+              Para producción, conectar con Formspree, EmailJS o un backend propio.
+            -->
+            <div class="contact-form" id="contactForm" role="form" aria-label="Formulario de contacto">
+
+              <!-- Campo: Nombre -->
+              <div class="form-group">
+                <label class="form-label" for="nombre">Nombre completo</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  class="form-input"
+                  placeholder="Tu nombre"
+                  autocomplete="name"
+                  aria-required="true"
+                />
+                <span class="form-error" id="nombreError" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Campo: Email -->
+              <div class="form-group">
+                <label class="form-label" for="email">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-input"
+                  placeholder="tu@email.com"
+                  autocomplete="email"
+                  aria-required="true"
+                />
+                <span class="form-error" id="emailError" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Campo: Asunto -->
+              <div class="form-group">
+                <label class="form-label" for="asunto">Asunto</label>
+                <input
+                  type="text"
+                  id="asunto"
+                  class="form-input"
+                  placeholder="¿De qué quieres hablar?"
+                  aria-required="true"
+                />
+                <span class="form-error" id="asuntoError" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Campo: Mensaje -->
+              <div class="form-group">
+                <label class="form-label" for="mensaje">Mensaje</label>
+                <textarea
+                  id="mensaje"
+                  class="form-input form-input--textarea"
+                  placeholder="Cuéntame sobre tu proyecto..."
+                  rows="5"
+                  aria-required="true"
+                ></textarea>
+                <span class="form-error" id="mensajeError" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Botón de envío -->
+              <button
+                type="button"
+                class="btn btn--primary btn--full"
+                id="submitBtn"
+                onclick="enviarFormulario()"
+              >
+                Enviar mensaje ✉️
+              </button>
+
+              <!-- Mensaje de éxito (oculto por defecto) -->
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+                ✅ ¡Mensaje enviado! Te responderé pronto.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ════════════════════════════════════════════════════════
+       FOOTER
+       Información final: derechos, redes sociales y link de vuelta
+       al inicio. Es el cierre visual de la página.
+  ════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+
+      <!-- Logo del footer -->
+      <div class="footer__brand">
+        <span class="footer__logo">Abel<span class="nav__logo-accent">.</span>dev</span>
+        <p class="footer__tagline">Construyendo el futuro, una línea a la vez.</p>
+      </div>
+
+      <!-- Links de redes sociales -->
+      <nav class="footer__social" aria-label="Redes sociales">
+        <a href="https://github.com/Abeltrox" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="GitHub de Abel Bonilla">
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/oscar-abel-bonilla-garcía-6672a831a" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn de Abel Bonilla">
+          LinkedIn
+        </a>
+      </nav>
+
+      <!-- Copyright -->
+      <p class="footer__copy">
+        &copy; <span id="footerYear"></span> Oscar Abel Bonilla García. Hecho con 💚 en Bucaramanga.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ──────────────────────────────────────────
+       Los scripts se cargan AL FINAL del body para que el HTML
+       esté completamente parseado antes de que JS lo manipule.
+       type="module" activa ES Modules y strict mode por defecto.
+  ───────────────────────────────────────────────────────── -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
